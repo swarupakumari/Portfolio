@@ -15,7 +15,6 @@ const ICONS = {
 const label = "font-mono text-[11px] uppercase tracking-[0.14em] text-faint";
 
 function Capabilities() {
-  const [degree, ...schools] = educations;
 
   return (
     <section id="capabilities" className="border-t border-line py-16 lg:py-20">
@@ -33,17 +32,11 @@ function Capabilities() {
             <Reveal
               key={group.id}
               delay={i * 60}
-              className={`group rounded-2xl border p-6 transition-colors duration-300 ${
-                group.featured
-                  ? "border-accent/40 bg-accent/[0.04] hover:border-accent/70"
-                  : "border-line bg-surface/40 hover:border-line-strong"
-              }`}
+              className="group rounded-2xl border border-line bg-surface/40 p-6 transition-colors duration-300 hover:border-line-strong"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg border text-accent ${
-                    group.featured ? "border-accent/50" : "border-line"
-                  }`}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-accent"
                 >
                   <Icon size={16} aria-hidden="true" />
                 </span>
@@ -89,50 +82,54 @@ function Capabilities() {
         </dl>
       </Reveal>
 
-      <Reveal className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        <div className="bg-ink p-6">
-          <p className={label}>Education</p>
-          <p className="mt-3 text-base font-medium text-fg">{degree.title}</p>
-          <p className="mt-1 text-sm text-muted">
-            {degree.institution} · {degree.university}
-          </p>
-          <p className="mt-2 text-sm">
-            <span className="text-fg/85">Completed {degree.completed}</span>
-            <span className="text-faint"> · </span>
-            <span className="font-medium text-accent">{degree.score}</span>
-          </p>
-          <ul className="mt-4 space-y-2.5 border-t border-line pt-4">
-            {schools.map((s) => (
-              <li key={s.id} className="text-sm">
-                <p className="text-fg/90">{s.title}</p>
-                <p className="text-muted">
-                  {s.institution} · {s.completed} · <span className="font-medium text-accent">{s.score}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="bg-ink p-6">
-          <p className={label}>Problem solving</p>
-          <div className="mt-3 flex gap-8">
-            {achievements.map((a) => (
-              <div key={a.id}>
-                <p className="text-2xl font-semibold tracking-tight text-fg">{a.value}</p>
-                <p className="mt-1 text-sm text-muted">{a.label}</p>
-              </div>
-            ))}
+      <Reveal className="mt-12">
+        <h3 className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+          Education &amp; achievements
+          <span className="h-px flex-1 bg-line" aria-hidden="true" />
+        </h3>
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+          {educations.map((edu) => (
+            <li key={edu.id} className="flex flex-col bg-ink p-6">
+              <p className={label}>{edu.university ? "Graduation" : edu.title.split(" – ")[0]}</p>
+              <p className="mt-3 text-[15px] font-medium leading-snug text-fg">
+                {edu.university ? edu.title : edu.title.split(" – ")[1]}
+              </p>
+              <p className="mt-1.5 text-sm text-muted">
+                {edu.institution}
+                {edu.university ? ` · ${edu.university}` : ""}
+              </p>
+              <div className="flex-1" aria-hidden="true" />
+              <p className="mt-4 flex items-center justify-between border-t border-line pt-4 text-sm">
+                <span className="text-muted">{edu.university ? `Completed ${edu.completed}` : edu.completed}</span>
+                <span className="font-medium text-accent">{edu.score}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+          <div className="bg-ink p-6">
+            <p className={label}>Problem solving</p>
+            <div className="mt-3 flex gap-10">
+              {achievements.map((a) => (
+                <div key={a.id}>
+                  <p className="text-2xl font-semibold tracking-tight text-fg">{a.value}</p>
+                  <p className="mt-1 text-sm text-muted">{a.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="bg-ink p-6">
-          <p className={label}>Certifications</p>
-          <ul className="mt-3 space-y-2.5">
-            {certifications.map((c) => (
-              <li key={c.id} className="text-sm">
-                <span className="text-fg">{c.title}</span>
-                <span className="text-faint"> · {c.issuer}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="bg-ink p-6">
+            <p className={label}>Certifications</p>
+            <ul className="mt-3 space-y-3">
+              {certifications.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-4 text-sm">
+                  <span className="text-fg">{c.title}</span>
+                  <span className="shrink-0 text-muted">{c.issuer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Reveal>
     </section>

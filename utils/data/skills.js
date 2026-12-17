@@ -23,7 +23,6 @@ export const capabilityGroups = [
       "Turning requirements into actionable tasks, and following up on deliverables",
       "Managing expectations across technical and non-technical teams",
     ],
-    featured: true,
   },
   {
     id: "operations",
