@@ -18,7 +18,7 @@ export const capabilityGroups = [
     title: "Client Delivery",
     summary: "Client-facing execution, technical ownership and cross-functional delivery.",
     points: [
-      "Direct client communication and stakeholder coordination",
+      "Direct communication with a US-based client and stakeholder coordination",
       "Leading and facilitating client calls and project discussions",
       "Turning requirements into actionable tasks, and following up on deliverables",
       "Managing expectations across technical and non-technical teams",

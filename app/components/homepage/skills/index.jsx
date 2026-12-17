@@ -15,7 +15,7 @@ const ICONS = {
 const label = "font-mono text-[11px] uppercase tracking-[0.14em] text-faint";
 
 function Capabilities() {
-  const degree = educations[0];
+  const [degree, ...schools] = educations;
 
   return (
     <section id="capabilities" className="border-t border-line py-16 lg:py-20">
@@ -101,6 +101,16 @@ function Capabilities() {
             <span className="text-faint"> · </span>
             <span className="font-medium text-accent">{degree.score}</span>
           </p>
+          <ul className="mt-4 space-y-2.5 border-t border-line pt-4">
+            {schools.map((s) => (
+              <li key={s.id} className="text-sm">
+                <p className="text-fg/90">{s.title}</p>
+                <p className="text-muted">
+                  {s.institution} · {s.completed} · <span className="font-medium text-accent">{s.score}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="bg-ink p-6">
           <p className={label}>Problem solving</p>

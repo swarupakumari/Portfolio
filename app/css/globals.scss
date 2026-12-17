@@ -203,14 +203,8 @@ html.dialog-open {
   overflow: hidden;
 }
 
-// Technology logos: muted at rest, brand colour on hover.
+// Technology logos: always in brand colour.
 .tech-icon {
-  color: var(--color-muted);
-  transition: color 0.2s ease;
-}
-
-.tech-pill:hover .tech-icon,
-.group:hover .tech-pill .tech-icon {
   color: var(--brand, var(--color-accent));
 }
 

@@ -13,7 +13,7 @@ export const personalData = {
 
   // Short pitch shown in the hero.
   intro:
-    "I work across full-stack engineering, AI integrations and workflow automation — turning requirements into deployed solutions that teams can actually use.",
+    "I work across full-stack engineering, AI integrations and workflow automation — turning requirements into deployed solutions that teams can actually use, including direct work with a US-based client.",
 
   // Availability line under the hero actions.
   openTo: ["Full-Stack Engineer", "AI Engineer", "Forward Deployed Engineer (FDE)"],
@@ -25,8 +25,8 @@ export const personalData = {
       text: "Full-stack applications, from interface and APIs to the database and production deployment.",
     },
     {
-      title: "Work directly with clients",
-      text: "Lead calls, gather requirements and turn them into tasks I follow through to delivery.",
+      title: "Work directly with a US client",
+      text: "Led calls with a US-based client team, gathered requirements and turned them into tasks I followed through to delivery.",
     },
     {
       title: "Bridge engineering and operations",
