@@ -11,9 +11,9 @@ import "./css/globals.scss";
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const title = "Swarupa Kumari | Full-Stack Developer, AI Systems & Automation";
+const title = "Swarupa Kumari | Full-Stack Engineering, AI Systems & Client Delivery";
 const description =
-  "Swarupa Kumari is a full-stack developer who builds practical web applications, integrates LLMs and RAG into products, and automates business workflows. CSE graduate, 2026.";
+  "Swarupa Kumari builds software that solves real business problems, working across full-stack engineering, AI integrations and workflow automation. Open to Full-Stack, AI Engineering and Forward Deployed Engineering roles.";
 
 // NEXT_PUBLIC_APP_URL wins; on Vercel the production domain is used automatically.
 const siteUrl =

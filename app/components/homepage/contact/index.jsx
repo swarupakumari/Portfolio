@@ -10,14 +10,14 @@ function ContactSection() {
   const tel = personalData.phone.replace(/[^\d+]/g, "");
 
   return (
-    <section id="contact" className="border-t border-line py-20 lg:py-28">
+    <section id="contact" className="border-t border-line py-16 lg:py-20">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHeading
-            index="07"
+            index="05"
             eyebrow="Contact"
             title="Let's talk."
-            description="Recruiters, engineering teams and anyone with a problem worth solving: I'd be glad to hear from you. I'm looking for full-stack and AI systems roles, and I'm comfortable working remotely with teams in any time zone. Email is the quickest way to reach me."
+            description="Hiring for full-stack, AI engineering or forward deployed roles, or have a problem worth solving? Email is the quickest way to reach me, and I'm comfortable working remotely across time zones."
           />
 
           <Reveal className="space-y-3">

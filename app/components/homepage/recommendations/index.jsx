@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FiArrowUpRight, FiLinkedin } from "react-icons/fi";
 import Reveal from "../../helper/reveal";
 import SectionHeading from "../../helper/section-heading";
+import DetailsDialog from "../../helper/details-dialog";
 import Spotlight from "../../helper/spotlight";
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -34,7 +35,7 @@ function Avatar({ name, photo }) {
         alt={`Photo of ${name}`}
         width={56}
         height={56}
-        className="h-14 w-14 shrink-0 rounded-full border border-line-strong object-cover"
+        className="h-10 w-10 shrink-0 rounded-full border border-line-strong object-cover"
       />
     );
   }
@@ -47,7 +48,7 @@ function Avatar({ name, photo }) {
 
   return (
     <span
-      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line-strong bg-raised font-mono text-sm font-medium text-accent"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-raised font-mono text-sm font-medium text-accent"
       aria-hidden="true"
     >
       {initials}
@@ -55,99 +56,82 @@ function Avatar({ name, photo }) {
   );
 }
 
-function RecommendationCard({ item }) {
+function FullRecommendation({ item }) {
   const lastIndex = item.paragraphs.length - 1;
+  return (
+    <div>
+      <p className="mb-5 text-sm text-faint">
+        {item.relationship}
+        {item.date && ` · ${item.date}`}
+      </p>
+      <blockquote className="space-y-4 text-[15px] leading-relaxed text-muted">
+        {item.paragraphs.map((paragraph, i) => (
+          <p key={i} className="text-pretty">
+            <Emphasised text={paragraph} phrases={item.highlights} />
+            {item.excerpt && i === lastIndex && <span className="text-faint"> […]</span>}
+          </p>
+        ))}
+      </blockquote>
+      {item.excerpt && (
+        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">Excerpt of a longer recommendation</p>
+      )}
+      {(item.linkedIn || item.sourceUrl) && (
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm">
+          {item.linkedIn && (
+            <a href={item.linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
+              <FiLinkedin size={14} aria-hidden="true" />
+              {item.name} on LinkedIn
+            </a>
+          )}
+          {item.sourceUrl && (
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-fg">
+              View on LinkedIn
+              <FiArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RecommendationCard({ item }) {
   const title = [item.designation, item.company].filter(Boolean).join(", ");
+  const quote = (item.shortQuote?.length ? item.shortQuote : [item.pullQuote]).filter(Boolean);
 
   return (
-    <Spotlight as="figure" className="group grid grid-cols-1 gap-8 rounded-2xl border border-line bg-surface/60 p-6 transition-colors duration-300 hover:border-line-strong hover:bg-surface md:p-8 lg:grid-cols-[16rem_1fr] lg:gap-12 lg:p-10 [&>*]:min-w-0">
-      <figcaption className="flex flex-col gap-5 lg:border-r lg:border-line lg:pr-10">
-        <div className="flex items-center gap-4 lg:flex-col lg:items-start">
-          <Avatar name={item.name} photo={item.photo} />
-          <div>
-            <p className="text-lg font-semibold tracking-tight text-fg">{item.name}</p>
-            <p className="mt-0.5 text-sm leading-snug text-accent">{title}</p>
-          </div>
+    <Spotlight
+      as="figure"
+      className="group flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-6 transition-colors duration-300 hover:border-line-strong hover:bg-surface md:p-7"
+    >
+      <span className="font-serif text-4xl leading-none text-accent/60 transition-colors group-hover:text-accent" aria-hidden="true">
+        &ldquo;
+      </span>
+      <blockquote className="mt-2 text-[15px] leading-relaxed text-fg/90 text-pretty">
+        {quote.map((sentence, i) => (
+          <span key={i}>
+            {i > 0 && <span className="text-faint"> … </span>}
+            {sentence}
+          </span>
+        ))}
+      </blockquote>
+
+      <div className="flex-1" aria-hidden="true" />
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+        <Avatar name={item.name} photo={item.photo} />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-fg">{item.name}</p>
+          <p className="text-xs leading-snug text-muted">{title}</p>
         </div>
-
-        <dl className="space-y-3 text-sm">
-          <div>
-            <dt className="sr-only">Relationship</dt>
-            <dd className="leading-snug text-muted">{item.relationship}</dd>
-          </div>
-          {item.date && (
-            <div>
-              <dt className="sr-only">Date</dt>
-              <dd className="font-mono text-xs uppercase tracking-[0.12em] text-faint">{item.date}</dd>
-            </div>
-          )}
-        </dl>
-
-        {(item.linkedIn || item.sourceUrl) && (
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {item.linkedIn && (
-              <a
-                href={item.linkedIn}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-fg"
-              >
-                <FiLinkedin size={14} aria-hidden="true" />
-                Profile
-                <span className="sr-only"> of {item.name} on LinkedIn (opens in a new tab)</span>
-              </a>
-            )}
-            {item.sourceUrl && (
-              <a
-                href={item.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-muted transition-colors hover:text-fg"
-              >
-                View on LinkedIn
-                <FiArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        )}
       </figcaption>
-
-      <div>
-        {item.pullQuote && (
-          <p
-            className="relative mb-7 max-w-[34ch] text-xl font-medium leading-snug tracking-tight text-fg text-balance md:text-2xl"
-            aria-hidden="true"
-          >
-            <span className="mr-1 font-serif text-accent/70 transition-colors duration-300 group-hover:text-accent">
-              &ldquo;
-            </span>
-            {item.pullQuote}
-            <span className="ml-0.5 font-serif text-accent/70 transition-colors duration-300 group-hover:text-accent">
-              &rdquo;
-            </span>
-          </p>
-        )}
-
-        <blockquote className="max-w-[68ch] space-y-4 text-[15px] leading-relaxed text-muted md:text-base">
-          {item.paragraphs.map((paragraph, i) => (
-            <p key={i} className="text-pretty">
-              <Emphasised text={paragraph} phrases={item.highlights} />
-              {item.excerpt && i === lastIndex && <span className="text-faint"> […]</span>}
-            </p>
-          ))}
-        </blockquote>
-
-        {item.excerpt && (
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-            Excerpt
-            {item.sourceUrl && (
-              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-fg">
-                · read in full
-              </a>
-            )}
-          </p>
-        )}
-      </div>
+      <DetailsDialog
+        label="Read full recommendation"
+        title={item.name}
+        subtitle={title}
+        triggerClassName="mt-4 self-start text-sm font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-accent"
+      >
+        <FullRecommendation item={item} />
+      </DetailsDialog>
     </Spotlight>
   );
 }
@@ -160,24 +144,24 @@ function Recommendations() {
     : "";
 
   return (
-    <section id="recommendations" className="border-t border-line py-20 lg:py-28">
+    <section id="recommendations" className="border-t border-line py-16 lg:py-20">
       <SectionHeading
-        index="05"
+        index="04"
         eyebrow="From LinkedIn"
         title="Recommendations"
         description="A few words from people I've had the opportunity to work with."
       />
 
-      <ul className="space-y-6 lg:space-y-8">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
         {recommendations.map((item, i) => (
-          <Reveal as="li" key={item.id} delay={i * 80}>
+          <Reveal as="li" key={item.id} delay={i * 80} className="h-full">
             <RecommendationCard item={item} />
           </Reveal>
         ))}
       </ul>
 
       <Reveal className="mt-8 flex flex-col gap-3 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
-        <p>Received on LinkedIn and reproduced word for word.</p>
+        <p>Excerpts from LinkedIn recommendations, quoted word for word.</p>
         {allRecommendationsUrl && (
           <a
             href={allRecommendationsUrl}

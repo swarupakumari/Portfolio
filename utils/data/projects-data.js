@@ -1,116 +1,107 @@
-// Projects are shown in two groups:
-//   professional: company products I contributed to (not mine to own)
-//   personal:     projects I built independently
+// Selected Work has two parts:
+//   personalProjects: projects I built independently (shown first)
+//   companyWork:      ONE anonymised card for team contributions to
+//                     company-owned products. Never add product names,
+//                     logos, screenshots, internal URLs or architecture here.
 //
 // Leave `code` or `demo` as an empty string if there is no public link;
 // the button is hidden automatically. Never add a link that isn't real.
-
-export const professionalProjects = [
-  {
-    id: "globiculum",
-    name: "Globiculum",
-    company: "Arna Intelligence",
-    tagline: "AI-powered curriculum transition platform",
-    summary:
-      "Helps students who move between education systems (for example US Common Core to CBSE, IB or IGCSE) see exactly which learning gaps they need to bridge.",
-    contributions: [
-      "Designed the UI/UX",
-      "Deployed the product",
-      "Managed the data in Supabase",
-      "Stored the syllabus content for retrieval-augmented generation (RAG)",
-    ],
-    tools: ["React", "TypeScript", "Supabase", "RAG", "Python"],
-  },
-  {
-    id: "intellipayroll",
-    name: "IntelliPayroll",
-    company: "Arna Intelligence",
-    tagline: "Invoices and salary slips, in daily use",
-    summary:
-      "A working internal product the team uses to generate invoices and salary slips, one at a time or in bulk.",
-    contributionsLabel: "What I worked on",
-    contributions: [
-      "Invoice and salary slip generation with PDF export",
-      "Bulk generation from a CSV upload, with validation of every record",
-      "Live preview, configurable earnings, deductions and tax rules",
-    ],
-    tools: ["React", "Node.js", "Express.js", "MongoDB", "TypeScript", "jsPDF"],
-  },
-  {
-    id: "arna-website",
-    name: "Arna Intelligence website",
-    company: "Arna Intelligence",
-    tagline: "Company website",
-    summary: "The public website for Arna Intelligence.",
-    contributions: ["Designed the UI/UX", "Built and deployed the site"],
-    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-  },
-  {
-    id: "lna",
-    name: "Learning Need Navigator (LNA)",
-    company: "Arna Intelligence",
-    tagline: "Learning needs product for L&D teams",
-    summary:
-      "A product that helps learning and development (L&D) teams work out what their people need to learn.",
-    contributions: [
-      "Contributed to building the product with the team",
-      "Learned how L&D teams identify and prioritise learning needs",
-    ],
-    tools: ["React", "TypeScript", "Supabase"],
-  },
-];
 
 export const personalProjects = [
   {
     id: "homyz",
     name: "Homyz",
-    tagline: "Full-stack real estate platform with AI property advisory",
-    problem:
-      "Property search filters are rigid. People describe what they want in plain words, not in dropdowns.",
-    built:
-      "A deployed real estate platform with listings, search, bookings, favourites and authentication, plus an AI Property Advisor that turns a natural-language request into ranked, explainable recommendations from real listing data.",
-    features: [
-      "Listing, search, booking, favourites and location-based discovery, with Auth0 authentication",
-      "OpenAI Structured Outputs validated with Zod, fed into a deterministic ranking engine",
-      "Agentic workflow for planning, tool-based search, comparison and a personalised report",
-      "Capped at two LLM calls per request to keep cost and latency under control",
-    ],
-    tools: ["React.js", "Node.js", "Express.js", "MongoDB", "Prisma", "OpenAI", "Auth0", "Vercel"],
+    problem: "Property search filters are rigid; people describe what they want in plain words.",
+    solution:
+      "A deployed real estate platform with an AI Property Advisor that turns a natural-language request into ranked, explainable recommendations from real listings.",
+    contribution: "Designed, built and deployed the whole product, frontend to AI layer.",
+    tools: ["React", "Node.js", "MongoDB", "Prisma", "OpenAI", "Auth0"],
     code: "",
     demo: "https://homyz-frontend.vercel.app/",
+    details: {
+      role: "Sole developer: product design, frontend, backend, AI integration and deployment on Vercel.",
+      approach: [
+        "Full-stack platform with listings, search, bookings, favourites, location-based discovery and Auth0 authentication.",
+        "OpenAI Structured Outputs validated with Zod turn a request into structured criteria.",
+        "A deterministic recommendation engine ranks listings across budget, location, bedrooms, bathrooms and amenities.",
+        "An agentic workflow plans the search, calls tools, compares properties and writes a personalised report.",
+      ],
+      decisions: [
+        "Kept ranking deterministic instead of letting the model choose, so results are reliable and explainable.",
+        "Capped each request at two LLM calls to keep cost and latency under control.",
+      ],
+    },
   },
   {
     id: "ai-resume-refiner",
     name: "AI Resume Refiner",
-    tagline: "ATS optimisation system",
-    problem:
-      "Good candidates get filtered out because their resume doesn't match the language of the job description.",
-    built:
-      "A retrieval-augmented tool that compares a resume with a job description, scores the match, extracts missing keywords and rewrites sections while keeping the original format intact.",
-    features: [
-      "ATS match score with keyword comparison",
-      "Semantic search and similarity scoring over a FAISS vector store",
-      "Automated rewriting pipeline that preserves format",
-    ],
+    problem: "Good candidates get filtered out when their resume doesn't match the job description's language.",
+    solution:
+      "A retrieval-augmented tool that scores a resume against a job description, finds missing keywords and rewrites sections while keeping the format intact.",
+    contribution: "Built the retrieval pipeline, scoring and rewriting flow, and the Streamlit interface.",
     tools: ["Python", "LangChain", "OpenAI", "FAISS", "Streamlit"],
     code: "https://github.com/swarupakumari/ResumeRefiner",
     demo: "https://gyzfv49hskmc9ypd3slfhp.streamlit.app/",
+    details: {
+      role: "Sole developer.",
+      approach: [
+        "Retrieval-Augmented Generation aligns resume content with the job description.",
+        "Semantic search, similarity scoring and keyword extraction produce an ATS match score.",
+        "An automated rewriting pipeline suggests and applies improvements section by section.",
+      ],
+      decisions: [
+        "Used a FAISS vector store for fast, local document retrieval.",
+        "Designed the rewriting step to preserve the original resume format rather than regenerate it.",
+      ],
+    },
   },
   {
     id: "real-time-chat",
     name: "Real-Time Chat Application",
-    tagline: "Messaging on the MERN stack and Socket.io",
-    problem:
-      "Chat needs to feel instant while keeping conversations private to the right people.",
-    built:
-      "A real-time messaging app with JWT authentication and role-based access control, using Socket.io for live delivery.",
-    features: [
-      "Real-time messaging over Socket.io",
-      "JWT authentication and role-based access control (RBAC)",
-      "Global state managed with Zustand",
-    ],
-    tools: ["React.js", "Node.js", "Socket.io", "MongoDB", "Zustand"],
+    problem: "Chat has to feel instant while keeping conversations private to the right people.",
+    solution:
+      "A MERN messaging app with live delivery over Socket.io, JWT authentication and role-based access control.",
+    contribution: "Built the real-time server, authentication and the React client.",
+    tools: ["React", "Node.js", "Socket.io", "MongoDB", "Zustand"],
     code: "",
     demo: "https://real-chat-app-0zu2.onrender.com/",
+    details: {
+      role: "Sole developer.",
+      approach: [
+        "Socket.io handles real-time message delivery between clients.",
+        "JWT-based authentication with role-based access control (RBAC).",
+        "Built on the MERN stack: MongoDB, Express.js, React.js and Node.js.",
+      ],
+      decisions: [
+        "Managed global client state with Zustand to keep the UI responsive as conversations grow.",
+      ],
+    },
   },
 ];
+
+export const companyWork = {
+  title: "Product Engineering & AI Solutions",
+  company: "Arna Intelligence",
+  description:
+    "Contributed to the development of multiple internal and client-facing products, working across frontend engineering, UI/UX, AI integrations, database management and deployment.",
+  note: "Team contributions to company-owned products.",
+  items: [
+    {
+      title: "AI-powered learning platform",
+      text: "Contributed to UI/UX, Supabase integration, deployment and RAG-related syllabus data preparation.",
+    },
+    {
+      title: "Business process automation",
+      text: "Worked on full-stack application development for invoice and salary document generation, CSV-based bulk processing and PDF exports.",
+    },
+    {
+      title: "Company web presence",
+      text: "Contributed to UI/UX design, frontend development and deployment across website iterations.",
+    },
+    {
+      title: "Learning and development solution",
+      text: "Contributed to product UI/UX and team-based development of a learning-needs assessment solution.",
+    },
+  ],
+  tools: ["React", "TypeScript", "Node.js", "Supabase", "Python", "RAG", "MongoDB"],
+};

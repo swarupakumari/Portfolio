@@ -175,6 +175,45 @@ body {
   }
 }
 
+// Details dialog (see app/components/helper/details-dialog.jsx).
+.details-dialog {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  &::backdrop {
+    background: rgb(5 6 9 / 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  &[open] {
+    animation: dialog-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+html.dialog-open {
+  overflow: hidden;
+}
+
+// Technology logos: muted at rest, brand colour on hover.
+.tech-icon {
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.tech-pill:hover .tech-icon,
+.group:hover .tech-pill .tech-icon {
+  color: var(--brand, var(--color-accent));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -186,6 +225,7 @@ body {
   }
 
   .enter,
+  .details-dialog[open],
   .photo-reveal,
   .draw-underline,
   .rail-draw {

@@ -6,23 +6,32 @@
 export const personalData = {
   name: "Swarupa Kumari",
   initials: "SK",
-  designation: "Full-Stack Developer | AI Systems & Automation",
-  roles: ["Full-Stack Developer", "AI Systems & Automation"],
+  designation: "Full-Stack Engineering · AI Systems · Client-Facing Delivery · Workflow Automation",
+  roles: ["Full-Stack Engineering", "AI Systems", "Client-Facing Delivery", "Workflow Automation"],
 
-  // One line under the name in the hero.
-  headline: "I turn requirements into working software.",
+  headline: "I build software that solves real business problems.",
 
   // Short pitch shown in the hero.
   intro:
-    "I build practical web applications, wire LLMs and retrieval into products where they genuinely help, and automate the workflows that slow teams down. Most recently at Arna Intelligence and with The Bradbury Group, a US-based client.",
+    "I work across full-stack engineering, AI integrations and workflow automation — turning requirements into deployed solutions that teams can actually use.",
 
-  // About section, one string per paragraph.
-  about: [
-    "I studied Computer Science and Engineering at Asansol Engineering College, graduating in 2026. What I enjoyed most was not any one subject but the moment something I built actually worked for someone else, and that is still what I'm chasing.",
-    "At Arna Intelligence I joined as an intern and worked on real products: I designed and deployed Globiculum and the company website, managed Globiculum's Supabase data and RAG content, and worked on IntelliPayroll and Learning Need Navigator (LNA). I've moved between UI/UX, frontend, backend, AI integrations and documentation, depending on what the product needed that week.",
-    "With The Bradbury Group I worked directly with a US-based client: I managed our calls, led the team's work on the account, and handled HubSpot workflows, course operations, Zapier automations and Claude-supported processes. That taught me to communicate clearly, ask the right questions, test before I change things, and write steps down so the next person can carry on.",
-    "I build for reuse: components, prompts and workflows that the next feature or the next teammate can pick up without starting over. I work every day with AI coding tools, including Claude Code, Cursor, Lovable and Antigravity, to move from idea to prototype quickly, and I always review and test what they produce before it ships.",
-    "I learn quickly, take ownership of what I ship, and like working where engineering meets the business. I'm a software engineer first: I build applications that use today's AI tools well, rather than training models.",
+  // Availability line under the hero actions.
+  openTo: ["Full-Stack Engineer", "AI Engineer", "Forward Deployed Engineer (FDE)"],
+
+  // Three things a visitor should take away from the hero.
+  proofPoints: [
+    {
+      title: "Build and deploy software",
+      text: "Full-stack applications, from interface and APIs to the database and production deployment.",
+    },
+    {
+      title: "Work directly with clients",
+      text: "Lead calls, gather requirements and turn them into tasks I follow through to delivery.",
+    },
+    {
+      title: "Bridge engineering and operations",
+      text: "AI systems, workflow automation and documentation that real teams use day to day.",
+    },
   ],
 
   // Portrait at /public/photo.jpg. If the file is missing, a monogram is shown.

@@ -9,10 +9,9 @@ import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "work", label: "Selected Work" },
+  { id: "capabilities", label: "Capabilities" },
   { id: "recommendations", label: "Recommendations" },
   { id: "contact", label: "Contact" },
 ];
@@ -115,7 +114,7 @@ function Navbar() {
           <span className="leading-tight">
             <span className="block text-sm font-medium tracking-tight text-fg">{personalData.name}</span>
             <span className="block text-[11px] text-faint transition-colors group-hover:text-muted">
-              Full-Stack · AI Systems
+              Full-Stack · AI Systems · Delivery
             </span>
           </span>
         </Link>

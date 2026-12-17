@@ -1,5 +1,4 @@
 import { experiences } from "@/utils/data/experience";
-import { chip } from "@/utils/ui";
 import Image from "next/image";
 import GlowCard from "../../helper/glow-card";
 import Reveal from "../../helper/reveal";
@@ -7,12 +6,12 @@ import SectionHeading from "../../helper/section-heading";
 
 function Experience() {
   return (
-    <section id="experience" className="border-t border-line py-20 lg:py-28">
+    <section id="experience" className="border-t border-line py-16 lg:py-20">
       <SectionHeading
-        index="02"
+        index="01"
         eyebrow="Experience"
-        title="Where I've been building."
-        description="Product engineering inside a startup on one side, and client-facing operations and automation for a US-based team on the other."
+        title="Experience"
+        description="Engineering delivery at a product startup, and client-facing execution for a US-based team."
       />
 
       <ol className="relative space-y-8 md:space-y-10">
@@ -58,9 +57,18 @@ function Experience() {
                   </div>
                 </div>
 
-                <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">{item.summary}</p>
+                <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-relaxed text-muted md:text-base">
+                  <span
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] ${
+                      item.type === "Client-facing execution" ? "border-accent/40 text-accent" : "border-cool/40 text-cool"
+                    }`}
+                  >
+                    {item.type}
+                  </span>
+                  {item.summary}
+                </p>
 
-                <ul className="mt-5 space-y-2.5">
+                <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-2.5 md:grid-cols-2">
                   {item.points.map((point) => (
                     <li key={point} className="flex gap-3 text-sm leading-relaxed text-fg/85 md:text-[15px]">
                       <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
@@ -69,13 +77,6 @@ function Experience() {
                   ))}
                 </ul>
 
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools and focus areas">
-                  {item.tags.map((tag) => (
-                    <li key={tag} className={chip}>
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </GlowCard>
           </Reveal>

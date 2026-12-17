@@ -7,6 +7,8 @@
 //   paragraphs: the exact recommendation text, one string per paragraph
 //   highlights: exact phrases from the text to emphasise (optional; must
 //               match the text character for character, or they are ignored)
+//   shortQuote: exact sentences from the text for the compact card; separate
+//               non-adjacent sentences become "…"
 //   pullQuote:  one exact sentence from the text, shown large (optional)
 //   photo:      path to an image in /public, e.g. "/recommendations/name.jpg"
 //               (optional; initials are shown when empty)
@@ -28,6 +30,10 @@ export const recommendations = [
     linkedIn: "",
     sourceUrl: "",
     excerpt: false,
+    // Short excerpt for the compact card: exact sentences from the text.
+    shortQuote: [
+      "I highly recommend her for any role involving AI systems and operations. I also see strong potential for her in emerging forward deployed engineer and forward deployed operator roles, where understanding a business process, investigating problems, and helping people use technology effectively are essential."
+    ],
     pullQuote:
       "I highly recommend her for any role involving AI systems and operations.",
     paragraphs: [
@@ -60,6 +66,11 @@ export const recommendations = [
     // The supplied screenshot cuts off the end of this recommendation.
     // Replace the last paragraph with the full text and set this to false.
     excerpt: true,
+    // Short excerpt for the compact card: exact sentences from the text.
+    shortQuote: [
+      "Swarupa joined as an intern, and she has grown into someone who leads, builds and evaluates.",
+      "She combines technical strength with real ownership, and I completely recommend her to any team that needs a builder who brings together AI, automation, learning design and client delivery."
+    ],
     pullQuote:
       "Swarupa joined as an intern, and she has grown into someone who leads, builds and evaluates.",
     paragraphs: [
@@ -89,6 +100,10 @@ export const recommendations = [
     linkedIn: "",
     sourceUrl: "",
     excerpt: false,
+    // Short excerpt for the compact card: exact sentences from the text.
+    shortQuote: [
+      "She is highly cooperative, takes ownership of her responsibilities, and delivers her work with dedication and sincerity. Her technical aptitude, willingness to take initiative, and ability to learn quickly make her a promising professional."
+    ],
     pullQuote:
       "She is highly cooperative, takes ownership of her responsibilities, and delivers her work with dedication and sincerity.",
     paragraphs: [

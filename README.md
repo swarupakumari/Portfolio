@@ -26,11 +26,11 @@ All content lives in `utils/data/`:
 
 | File | What it holds |
 | --- | --- |
-| `personal-data.js` | Name, intro, About text, email, phone, social links, resume path, photo |
+| `personal-data.js` | Name, headline, intro, availability line, email, phone, social links, resume path, photo, navbar avatar |
 | `experience.js` | Experience timeline |
-| `projects-data.js` | Company products (`professionalProjects`) and personal projects (`personalProjects`). Set `code` / `demo` to show GitHub and Live Demo buttons |
-| `skills.js` | Skill categories and core fundamentals |
-| `educations.js` | Education, achievements, certifications |
+| `projects-data.js` | Independent projects (`personalProjects`, with the "View details" content) and one anonymised company card (`companyWork`). Keep company product names, logos and internal details out of it. Set `code` / `demo` to show GitHub and Live Demo buttons |
+| `skills.js` | Capability groups and foundations |
+| `educations.js` | Education, achievements, certifications (shown inside Capabilities) |
 | `recommendations.js` | LinkedIn recommendations, word for word. Display order is array order; instructions are at the top of the file |
 
 Empty links are hidden automatically, so nothing on the site points to a missing page.

@@ -2,23 +2,10 @@ export const educations = [
   {
     id: 1,
     institution: "Asansol Engineering College",
-    title: "B.Tech, Computer Science and Engineering",
-    duration: "Sep 2022 – Jun 2026",
+    university: "MAKAUT",
+    title: "B.Tech – Computer Science and Engineering (Systems)",
+    completed: "2026",
     score: "CGPA 8.3 / 10",
-  },
-  {
-    id: 2,
-    institution: "Kendriya Vidyalaya Gangtok",
-    title: "Senior Secondary (CBSE)",
-    duration: "2019 – 2021",
-    score: "88.4%",
-  },
-  {
-    id: 3,
-    institution: "Kendriya Vidyalaya Lamphelpat, Imphal",
-    title: "Secondary (CBSE)",
-    duration: "2016 – 2019",
-    score: "92.7%",
   },
 ];
 
