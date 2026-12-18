@@ -26,7 +26,7 @@ export const experiences = [
         id: "tbg",
         client: "The Bradbury Group (TBG)",
         focus: "Technical Operations & Automation",
-        label: "Client Engagement | Delivered through Arna Intelligence",
+        label: "Client Engagement · Delivered through Arna Intelligence",
         logo: { src: "/logos/tbg.png", width: 381, height: 240 },
         duration: "Sep 2026 – Dec 2026",
         location: "US-based client · Remote",

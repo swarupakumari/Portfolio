@@ -24,7 +24,7 @@ function Engagement({ item }) {
       <span className="absolute left-0 top-0 h-9 w-3 rounded-bl-lg border-b border-l border-line-strong md:w-6" aria-hidden="true" />
 
       <div className="rounded-xl border border-line bg-ink/60 p-4 md:p-6">
-        <p className="inline-flex items-start gap-2 rounded-md border border-line px-2 py-1 font-mono text-[10px] leading-relaxed md:text-[10.5px] uppercase tracking-[0.12em] text-muted">
+        <p className="inline-flex items-start gap-2 rounded-md border border-cool/40 bg-cool/[0.06] px-2 py-1 font-mono text-[10px] leading-relaxed md:text-[10.5px] uppercase tracking-[0.12em] text-cool">
           <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-cool" aria-hidden="true" />
           {item.label}
         </p>
