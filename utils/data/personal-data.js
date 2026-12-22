@@ -16,7 +16,7 @@ export const personalData = {
     "I work across full-stack engineering, AI integrations and workflow automation — turning requirements into deployed solutions that teams can actually use, including direct work with a US-based client.",
 
   // Availability line under the hero actions.
-  openTo: ["Full-Stack Engineer", "AI Engineer", "Forward Deployed Engineer (FDE)"],
+  openTo: ["Full-Stack Engineer", "AI Engineer", "AI Automation Engineer", "Forward Deployed Engineer (FDE)"],
 
   // Three things a visitor should take away from the hero.
   proofPoints: [

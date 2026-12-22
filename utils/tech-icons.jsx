@@ -27,6 +27,8 @@ import {
   SiTypescript,
   SiVercel,
   SiZapier,
+  SiN8N,
+  SiMake,
 } from "react-icons/si";
 import { TbBrandVscode, TbDatabaseSearch, TbStack2, TbVectorTriangle, TbCode } from "react-icons/tb";
 
@@ -58,6 +60,8 @@ export const TECH = {
   Cloudflare: { Icon: SiCloudflare, color: "#F38020" },
   Vercel: { Icon: SiVercel, color: "#FFFFFF" },
   Zapier: { Icon: SiZapier, color: "#FF4F00" },
+  Make: { Icon: SiMake, color: "#6D4AFF" },
+  n8n: { Icon: SiN8N, color: "#EA4B71" },
   Prisma: { Icon: SiPrisma, color: "#FFFFFF" },
   Auth0: { Icon: SiAuth0, color: "#EB5424" },
   Streamlit: { Icon: SiStreamlit, color: "#FF4B4B" },

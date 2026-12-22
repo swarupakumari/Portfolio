@@ -45,6 +45,7 @@ export const techStack = [
   {
     id: "tools",
     title: "Tools & Infrastructure",
-    items: ["Git", "GitHub", "Postman", "VS Code", "Cloudflare", "Vercel", "Zapier"],
+    items: ["Git", "GitHub", "Postman", "VS Code", "Cloudflare", "Vercel"],
   },
+  { id: "automation", title: "Automation", items: ["Zapier", "Make", "n8n"] },
 ];
