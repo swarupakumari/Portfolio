@@ -161,7 +161,7 @@ function Recommendations() {
       </ul>
 
       <Reveal className="mt-8 flex flex-col gap-3 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
-        <p>Excerpts from LinkedIn recommendations, quoted word for word.</p>
+        <p>Excerpts from LinkedIn recommendations, quoted verbatim.</p>
         {allRecommendationsUrl && (
           <a
             href={allRecommendationsUrl}

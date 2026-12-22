@@ -103,5 +103,5 @@ export const companyWork = {
       text: "Contributed to product UI/UX and team-based development of a learning-needs assessment solution.",
     },
   ],
-  tools: ["React", "TypeScript", "Node.js", "Supabase", "Python", "RAG", "MongoDB"],
+  tools: ["React", "TypeScript", "Node.js", "Supabase", "Python", "RAG", "MongoDB", "n8n", "Zapier", "Make"],
 };
