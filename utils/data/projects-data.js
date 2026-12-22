@@ -16,7 +16,7 @@ export const personalProjects = [
       "A deployed real estate platform with an AI Property Advisor that turns a natural-language request into ranked, explainable recommendations from real listings.",
     contribution: "Designed, built and deployed the whole product, frontend to AI layer.",
     tools: ["React", "Node.js", "MongoDB", "Prisma", "OpenAI", "Auth0"],
-    code: "",
+    code: "https://github.com/swarupakumari/Homyz",
     demo: "https://homyz-frontend.vercel.app/",
     details: {
       role: "Sole developer: product design, frontend, backend, AI integration and deployment on Vercel.",
@@ -63,7 +63,7 @@ export const personalProjects = [
       "A MERN messaging app with live delivery over Socket.io, JWT authentication and role-based access control.",
     contribution: "Built the real-time server, authentication and the React client.",
     tools: ["React", "Node.js", "Socket.io", "MongoDB", "Zustand"],
-    code: "",
+    code: "https://github.com/swarupakumari/real_chat_app",
     demo: "https://real-chat-app-0zu2.onrender.com/",
     details: {
       role: "Sole developer.",
